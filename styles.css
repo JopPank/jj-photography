@@ -203,10 +203,9 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 5px;
   font-size: 14px; font-weight: 600;
 }
-.contact-form { min-width: 0; }
-.form-note { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
-.form-note a { text-decoration: underline; text-underline-offset: 3px; }
-.contact-form iframe { display: block; width: 100%; height: 1800px; border: 0; background: white; }
+.contact-action { align-self: center; }
+.contact-action p { margin: 0 0 22px; line-height: 1.6; }
+.button-light { background: white; color: var(--ink); gap: 28px; }
 
 footer {
   min-height: 150px; padding: 38px 4.5%; display: grid;
@@ -280,12 +279,7 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   .about-image { height: 430px; }
   .about-copy { padding: 68px 6%; }
   .contact { grid-template-columns: 1fr; gap: 35px; }
-  .contact-form iframe { height: 2000px; }
   footer { grid-template-columns: 1fr auto; min-height: 130px; }
   footer p { grid-column: 1 / -1; grid-row: 2; text-align: left; }
   .socials { gap: 14px; }
-}
-
-@media (max-width: 360px) {
-  .contact-form iframe { height: 2200px; }
 }
