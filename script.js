@@ -57,47 +57,39 @@ mainNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-const filters = document.querySelectorAll(".filter");
+const categoryCards = document.querySelector(".category-cards");
+const categoryButtons = [...categoryCards.querySelectorAll(".category-card")];
+const gallery = document.querySelector(".gallery");
 const galleryGroups = document.querySelectorAll(".gallery-group");
-const carousels = [...document.querySelectorAll(".carousel-track")].map((track) => {
-  const group = track.closest(".gallery-group");
-  const controls = group.querySelector(".carousel-controls");
-  const previous = controls.querySelector(".carousel-previous");
-  const next = controls.querySelector(".carousel-next");
 
-  function updateControls() {
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
-  }
-
-  function move(direction) {
-    const gap = parseFloat(getComputedStyle(track).columnGap);
-    track.scrollBy({ left: direction * (track.firstElementChild.getBoundingClientRect().width + gap) });
-  }
-
-  previous.addEventListener("click", () => move(-1));
-  next.addEventListener("click", () => move(1));
-  track.addEventListener("scroll", updateControls, { passive: true });
-  window.addEventListener("resize", updateControls);
-  controls.hidden = false;
-  updateControls();
-  return updateControls;
-});
-
-filters.forEach((filter) => {
-  filter.addEventListener("click", () => {
-    filters.forEach((item) => {
-      const active = item === filter;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    const category = filter.dataset.filter;
-    galleryGroups.forEach((group) => {
-      group.classList.toggle("hidden", category !== "all" && !group.dataset.category.split(" ").includes(category));
-    });
-    carousels.forEach((updateControls) => updateControls());
+function showAlbum(button) {
+  const opening = button.getAttribute("aria-expanded") !== "true";
+  const albumId = button.getAttribute("aria-controls");
+  categoryButtons.forEach((item) => {
+    item.setAttribute("aria-expanded", String(opening && item === button));
   });
+  galleryGroups.forEach((group) => {
+    group.hidden = !opening || group.id !== albumId;
+  });
+  gallery.hidden = !opening;
+  if (opening) document.getElementById(albumId).querySelector("h3").focus();
+}
+
+categoryButtons.forEach((button) => {
+  button.addEventListener("click", () => showAlbum(button));
 });
+galleryGroups.forEach((group) => {
+  const close = group.querySelector(".gallery-close");
+  close.addEventListener("click", () => {
+    const button = categoryButtons.find((item) => item.getAttribute("aria-controls") === group.id);
+    showAlbum(button);
+    button.focus();
+  });
+  close.hidden = false;
+  group.hidden = true;
+});
+gallery.hidden = true;
+categoryCards.hidden = false;
 
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = lightbox.querySelector("img");

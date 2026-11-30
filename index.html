@@ -60,25 +60,34 @@
           <p class="kicker" data-fr="01 — Portfolio">01 — Selected work</p>
           <h2 id="work-title" data-fr="Des souvenirs qui restent.">Made to remember.</h2>
         </div>
-        <div class="filters" role="group" aria-label="Filter gallery" data-fr-aria-label="Filtrer la galerie">
-          <button class="filter active" type="button" data-filter="all" aria-pressed="true" data-fr="Tout">All</button>
-          <button class="filter" type="button" data-filter="sports" aria-pressed="false" data-fr="Sport en action">Action shots</button>
-          <button class="filter" type="button" data-filter="team" aria-pressed="false" data-fr="Photos d’équipe">Team pictures</button>
-          <button class="filter" type="button" data-filter="portraits" aria-pressed="false" data-fr="Portraits et famille">Headshots &amp; family</button>
-          <button class="filter" type="button" data-filter="edits" aria-pressed="false">Photoshop</button>
-        </div>
+      </div>
+
+      <div class="category-cards" hidden>
+        <button class="category-card" type="button" aria-controls="album-sports" aria-expanded="false">
+          <img src="images/action-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="category-card-copy"><strong data-fr="Sport en action">Action shots</strong><span data-fr="Voir les photos">View photos</span></span>
+        </button>
+        <button class="category-card" type="button" aria-controls="album-team" aria-expanded="false">
+          <img src="images/team-session-03.jpg" alt="" loading="lazy" decoding="async">
+          <span class="category-card-copy"><strong data-fr="Photos d’équipe">Team pictures</strong><span data-fr="Voir les photos">View photos</span></span>
+        </button>
+        <button class="category-card" type="button" aria-controls="album-portraits" aria-expanded="false">
+          <img src="images/portrait-01.jpg" alt="" loading="lazy" decoding="async">
+          <span class="category-card-copy"><strong data-fr="Portraits et famille">Headshots &amp; family</strong><span data-fr="Voir les photos">View photos</span></span>
+        </button>
+        <button class="category-card" type="button" aria-controls="album-edits" aria-expanded="false">
+          <span class="category-card-placeholder" aria-hidden="true">JJ</span>
+          <span class="category-card-copy"><strong>Photoshop</strong><span data-fr="Photos à venir">Photos coming soon</span></span>
+        </button>
       </div>
 
       <div class="gallery">
-        <section class="gallery-group" data-category="sports" aria-labelledby="gallery-sports">
+        <section class="gallery-group" id="album-sports" aria-labelledby="gallery-sports">
           <div class="gallery-group-heading">
-            <h3 id="gallery-sports" data-fr="Sport en action">Action shots</h3>
-            <div class="carousel-controls" hidden>
-              <button type="button" class="carousel-previous" aria-controls="carousel-sports" aria-label="Previous action photos" data-fr-aria-label="Photos de sport précédentes">←</button>
-              <button type="button" class="carousel-next" aria-controls="carousel-sports" aria-label="Next action photos" data-fr-aria-label="Photos de sport suivantes">→</button>
-            </div>
+            <h3 id="gallery-sports" tabindex="-1" data-fr="Sport en action">Action shots</h3>
+            <button type="button" class="gallery-close" hidden data-fr="Fermer">Close</button>
           </div>
-          <div class="carousel-track" id="carousel-sports" tabindex="0" role="region" aria-label="Action photos" data-fr-aria-label="Photos de sport en action">
+          <div class="gallery-grid">
             <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/action-01.jpg" aria-label="View hockey action photo" data-fr-aria-label="Voir la photo de hockey en action">
                 <img src="images/action-01.jpg" alt="Hockey player skating with the puck" data-fr-alt="Joueur de hockey patinant avec la rondelle" loading="lazy" decoding="async">
@@ -101,15 +110,12 @@
             </div>
           </div>
         </section>
-        <section class="gallery-group" data-category="team" aria-labelledby="gallery-team">
+        <section class="gallery-group" id="album-team" aria-labelledby="gallery-team">
           <div class="gallery-group-heading">
-            <h3 id="gallery-team" data-fr="Photos d’équipe">Team pictures</h3>
-            <div class="carousel-controls" hidden>
-              <button type="button" class="carousel-previous" aria-controls="carousel-team" aria-label="Previous team photos" data-fr-aria-label="Photos d’équipe précédentes">←</button>
-              <button type="button" class="carousel-next" aria-controls="carousel-team" aria-label="Next team photos" data-fr-aria-label="Photos d’équipe suivantes">→</button>
-            </div>
+            <h3 id="gallery-team" tabindex="-1" data-fr="Photos d’équipe">Team pictures</h3>
+            <button type="button" class="gallery-close" hidden data-fr="Fermer">Close</button>
           </div>
-          <div class="carousel-track" id="carousel-team" tabindex="0" role="region" aria-label="Team photos" data-fr-aria-label="Photos d’équipe">
+          <div class="gallery-grid">
             <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/team-session-03.jpg" aria-label="View hockey team portrait" data-fr-aria-label="Voir le portrait de l’équipe de hockey">
                 <img src="images/team-session-03.jpg" alt="Youth hockey team posing together on the ice" data-fr-alt="Équipe de jeunes joueuses de hockey posant ensemble sur la glace" loading="lazy" decoding="async">
@@ -137,15 +143,12 @@
             </div>
           </div>
         </section>
-        <section class="gallery-group" data-category="portraits" aria-labelledby="gallery-portraits">
+        <section class="gallery-group" id="album-portraits" aria-labelledby="gallery-portraits">
           <div class="gallery-group-heading">
-            <h3 id="gallery-portraits" data-fr="Portraits et famille">Headshots &amp; family</h3>
-            <div class="carousel-controls" hidden>
-              <button type="button" class="carousel-previous" aria-controls="carousel-portraits" aria-label="Previous portrait photos" data-fr-aria-label="Portraits précédents">←</button>
-              <button type="button" class="carousel-next" aria-controls="carousel-portraits" aria-label="Next portrait photos" data-fr-aria-label="Portraits suivants">→</button>
-            </div>
+            <h3 id="gallery-portraits" tabindex="-1" data-fr="Portraits et famille">Headshots &amp; family</h3>
+            <button type="button" class="gallery-close" hidden data-fr="Fermer">Close</button>
           </div>
-          <div class="carousel-track" id="carousel-portraits" tabindex="0" role="region" aria-label="Headshots and family photos" data-fr-aria-label="Portraits et photos de famille">
+          <div class="gallery-grid">
             <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/portrait-01.jpg" aria-label="View professional portrait" data-fr-aria-label="Voir le portrait professionnel">
                 <img src="images/portrait-01.jpg" alt="Professional headshot" data-fr-alt="Portrait professionnel" loading="lazy" decoding="async">
@@ -169,8 +172,11 @@
           </div>
           <p class="gallery-note" data-fr="Photos de famille à venir.">Family photos coming soon.</p>
         </section>
-        <section class="gallery-group" data-category="edits" aria-labelledby="gallery-edits">
-          <h3 id="gallery-edits">Photoshop</h3>
+        <section class="gallery-group" id="album-edits" aria-labelledby="gallery-edits">
+          <div class="gallery-group-heading">
+            <h3 id="gallery-edits" tabindex="-1">Photoshop</h3>
+            <button type="button" class="gallery-close" hidden data-fr="Fermer">Close</button>
+          </div>
           <div class="gallery-placeholder"><span data-fr="Photos à venir">Photos coming soon</span></div>
         </section>
       </div>
