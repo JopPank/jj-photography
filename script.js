@@ -58,7 +58,7 @@ mainNav.querySelectorAll("a").forEach((link) => {
 });
 
 const filters = document.querySelectorAll(".filter");
-const galleryItems = document.querySelectorAll(".gallery-item");
+const galleryGroups = document.querySelectorAll(".gallery-group");
 
 filters.forEach((filter) => {
   filter.addEventListener("click", () => {
@@ -68,8 +68,8 @@ filters.forEach((filter) => {
       item.setAttribute("aria-pressed", String(active));
     });
     const category = filter.dataset.filter;
-    galleryItems.forEach((item) => {
-      item.classList.toggle("hidden", category !== "all" && !item.dataset.category.split(" ").includes(category));
+    galleryGroups.forEach((group) => {
+      group.classList.toggle("hidden", category !== "all" && !group.dataset.category.split(" ").includes(category));
     });
   });
 });

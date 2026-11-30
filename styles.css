@@ -130,7 +130,10 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   padding: 9px 16px; color: var(--ink); cursor: pointer; font-size: 13px;
 }
 .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
-.gallery {
+.gallery { display: grid; gap: 60px; }
+.gallery-group.hidden { display: none; }
+.gallery-group h3 { margin: 0 0 20px; font-size: 22px; }
+.gallery-grid {
   display: grid; grid-template-columns: repeat(12, 1fr);
   gap: 38px 20px;
 }
@@ -155,11 +158,6 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   display: grid; place-items: center; opacity: 0; transform: translateY(8px); transition: .25s;
 }
 .image-button:hover .view-icon { opacity: 1; transform: translateY(0); }
-.caption { display: flex; justify-content: space-between; align-items: baseline; padding-top: 13px; }
-.caption h3 { margin: 0; font-size: 16px; }
-.caption p { margin: 0; color: #777; text-transform: uppercase; font-size: 10px; letter-spacing: 1.5px; }
-.gallery-item.hidden { display: none; }
-
 .services {
   background: var(--ink); color: var(--white);
   display: grid; grid-template-columns: 42% 58%;
@@ -282,7 +280,8 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   .section { padding: 68px 5%; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 28px; }
   .section-heading h2, .services-heading h2, .about-copy h2, .contact-heading h2 { font-size: 46px; letter-spacing: -3px; }
-  .gallery { gap: 30px 12px; }
+  .gallery { gap: 42px; }
+  .gallery-grid { gap: 30px 12px; }
   .gallery-item, .gallery-item-wide { grid-column: span 12; }
   .image-button, .gallery-item-wide .image-button, .gallery-item:not(.gallery-item-wide) .image-button { height: 440px; }
   .gallery-placeholder { height: 300px; }
