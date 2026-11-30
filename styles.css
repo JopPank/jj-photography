@@ -193,7 +193,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 
 .contact {
   background: var(--red); color: white;
-  display: grid; grid-template-columns: 48% 52%; gap: 4%;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 4%;
 }
 .contact-heading h2 em { color: white; }
 .contact-email, .contact-instagram {
@@ -201,22 +201,10 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 5px;
   font-size: 14px; font-weight: 600;
 }
-.contact-form { padding-top: 28px; }
-.form-note { margin: 0 0 24px; font-size: 14px; line-height: 1.5; }
-.contact-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.contact-form label { display: block; text-transform: uppercase; font-size: 10px; letter-spacing: 1.5px; margin-bottom: 22px; }
-.contact-form input, .contact-form select, .contact-form textarea {
-  width: 100%; border: 0; border-bottom: 1px solid rgba(255,255,255,.55);
-  background: transparent; color: white; opacity: 1;
-  margin-top: 8px; padding: 10px 0; text-transform: none; letter-spacing: 0;
-  border-radius: 0;
-}
-.contact-form select option { color: var(--ink); }
-.contact-form textarea { resize: vertical; }
-.button-light { background: white; color: var(--ink); gap: 28px; }
-.contact-form .button:disabled { cursor: not-allowed; opacity: .7; }
-.contact-form .button:disabled:hover { transform: none; }
+.contact-form { min-width: 0; }
+.form-note { margin: 0 0 16px; font-size: 14px; line-height: 1.5; }
+.form-note a { text-decoration: underline; text-underline-offset: 3px; }
+.contact-form iframe { display: block; width: 100%; height: 1800px; border: 0; background: white; }
 
 footer {
   min-height: 150px; padding: 38px 4.5%; display: grid;
@@ -261,7 +249,6 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   .service-list article { grid-template-columns: 35px 1fr; }
   .service-list p { grid-column: 2; }
   .about { min-height: 580px; }
-  .contact { grid-template-columns: 43% 57%; }
 }
 
 @media (max-width: 640px) {
@@ -291,8 +278,12 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   .about-image { height: 430px; }
   .about-copy { padding: 68px 6%; }
   .contact { grid-template-columns: 1fr; gap: 35px; }
-  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-form iframe { height: 2000px; }
   footer { grid-template-columns: 1fr auto; min-height: 130px; }
   footer p { grid-column: 1 / -1; grid-row: 2; text-align: left; }
   .socials { gap: 14px; }
+}
+
+@media (max-width: 360px) {
+  .contact-form iframe { height: 2200px; }
 }
