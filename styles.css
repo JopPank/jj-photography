@@ -29,15 +29,9 @@ button, input, select, textarea { font: inherit; }
   position: relative;
   z-index: 20;
 }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 47px; height: 47px; border: 1.5px solid var(--ink);
-  border-radius: 50%; display: grid; place-items: center;
-  font-family: "Manrope", sans-serif; font-size: 18px; font-weight: 800;
-  letter-spacing: -1px;
-}
-.brand-name { text-transform: uppercase; font-size: 13px; line-height: 1.05; letter-spacing: 1.4px; }
-.brand-name b { display: block; font-size: 9px; letter-spacing: 3.1px; margin-top: 4px; }
+.brand { display: inline-flex; align-items: center; width: fit-content; }
+.brand-logo { width: 118px; height: auto; }
+.footer-brand .brand-logo { width: 150px; }
 .main-nav { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; }
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .language-switch { display: flex; gap: 3px; }
@@ -267,7 +261,6 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 @media (max-width: 640px) {
-  .brand-name { display: none; }
   .hero {
     min-height: 720px; max-height: none; display: grid;
     grid-template-columns: 1fr; grid-template-rows: 48% 52%;
