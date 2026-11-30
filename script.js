@@ -19,11 +19,14 @@ const galleryItems = document.querySelectorAll(".gallery-item");
 
 filters.forEach((filter) => {
   filter.addEventListener("click", () => {
-    filters.forEach((item) => item.classList.remove("active"));
-    filter.classList.add("active");
+    filters.forEach((item) => {
+      const active = item === filter;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
     const category = filter.dataset.filter;
     galleryItems.forEach((item) => {
-      item.classList.toggle("hidden", category !== "all" && item.dataset.category !== category);
+      item.classList.toggle("hidden", category !== "all" && !item.dataset.category.split(" ").includes(category));
     });
   });
 });
