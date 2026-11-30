@@ -59,6 +59,30 @@ mainNav.querySelectorAll("a").forEach((link) => {
 
 const filters = document.querySelectorAll(".filter");
 const galleryGroups = document.querySelectorAll(".gallery-group");
+const carousels = [...document.querySelectorAll(".carousel-track")].map((track) => {
+  const group = track.closest(".gallery-group");
+  const controls = group.querySelector(".carousel-controls");
+  const previous = controls.querySelector(".carousel-previous");
+  const next = controls.querySelector(".carousel-next");
+
+  function updateControls() {
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+  }
+
+  function move(direction) {
+    const gap = parseFloat(getComputedStyle(track).columnGap);
+    track.scrollBy({ left: direction * (track.firstElementChild.getBoundingClientRect().width + gap) });
+  }
+
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  track.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+  controls.hidden = false;
+  updateControls();
+  return updateControls;
+});
 
 filters.forEach((filter) => {
   filter.addEventListener("click", () => {
@@ -71,6 +95,7 @@ filters.forEach((filter) => {
     galleryGroups.forEach((group) => {
       group.classList.toggle("hidden", category !== "all" && !group.dataset.category.split(" ").includes(category));
     });
+    carousels.forEach((updateControls) => updateControls());
   });
 });
 

@@ -62,41 +62,59 @@
         </div>
         <div class="filters" role="group" aria-label="Filter gallery" data-fr-aria-label="Filtrer la galerie">
           <button class="filter active" type="button" data-filter="all" aria-pressed="true" data-fr="Tout">All</button>
-          <button class="filter" type="button" data-filter="sports" aria-pressed="false" data-fr="Sport en action">Sports action</button>
+          <button class="filter" type="button" data-filter="sports" aria-pressed="false" data-fr="Sport en action">Action shots</button>
+          <button class="filter" type="button" data-filter="team" aria-pressed="false" data-fr="Photos d’équipe">Team pictures</button>
+          <button class="filter" type="button" data-filter="portraits" aria-pressed="false" data-fr="Portraits et famille">Headshots &amp; family</button>
           <button class="filter" type="button" data-filter="edits" aria-pressed="false">Photoshop</button>
-          <button class="filter" type="button" data-filter="team" aria-pressed="false" data-fr="Séances d’équipe">Team sessions</button>
-          <button class="filter" type="button" data-filter="portraits" aria-pressed="false">Portraits</button>
-          <button class="filter" type="button" data-filter="family" aria-pressed="false" data-fr="Famille">Family</button>
         </div>
       </div>
 
       <div class="gallery">
         <section class="gallery-group" data-category="sports" aria-labelledby="gallery-sports">
-          <h3 id="gallery-sports" data-fr="Sport en action">Sports action</h3>
-          <div class="gallery-grid">
-            <div class="gallery-item">
-              <div class="gallery-placeholder"><span data-fr="Photos à venir">Photos coming soon</span></div>
+          <div class="gallery-group-heading">
+            <h3 id="gallery-sports" data-fr="Sport en action">Action shots</h3>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-previous" aria-controls="carousel-sports" aria-label="Previous action photos" data-fr-aria-label="Photos de sport précédentes">←</button>
+              <button type="button" class="carousel-next" aria-controls="carousel-sports" aria-label="Next action photos" data-fr-aria-label="Photos de sport suivantes">→</button>
             </div>
           </div>
-        </section>
-        <section class="gallery-group" data-category="edits" aria-labelledby="gallery-edits">
-          <h3 id="gallery-edits" data-fr="Créations Photoshop">Creative Photoshop work</h3>
-          <div class="gallery-grid">
+          <div class="carousel-track" id="carousel-sports" tabindex="0" role="region" aria-label="Action photos" data-fr-aria-label="Photos de sport en action">
             <div class="gallery-item">
-              <button class="image-button" type="button" data-full="images/creative-hockey-01.jpg" aria-label="View creative hockey portrait" data-fr-aria-label="Voir le portrait créatif de hockey">
-                <img src="images/creative-hockey-01.jpg" alt="Creative portrait of a young hockey goalie" data-fr-alt="Portrait créatif d’une jeune gardienne de hockey" loading="lazy" decoding="async">
+              <button class="image-button" type="button" data-full="images/action-01.jpg" aria-label="View hockey action photo" data-fr-aria-label="Voir la photo de hockey en action">
+                <img src="images/action-01.jpg" alt="Hockey player skating with the puck" data-fr-alt="Joueur de hockey patinant avec la rondelle" loading="lazy" decoding="async">
               </button>
             </div>
             <div class="gallery-item">
-              <button class="image-button" type="button" data-full="images/creative-hockey-02.jpg" aria-label="View creative hockey portrait" data-fr-aria-label="Voir le portrait créatif de hockey">
-                <img src="images/creative-hockey-02.jpg" alt="Creative portrait of a young hockey player" data-fr-alt="Portrait créatif d’une jeune joueuse de hockey" loading="lazy" decoding="async">
+              <button class="image-button" type="button" data-full="images/action-02.jpg" aria-label="View hockey action photo" data-fr-aria-label="Voir la photo de hockey en action">
+                <img src="images/action-02.jpg" alt="Hockey players competing for the puck" data-fr-alt="Joueurs de hockey disputant la rondelle" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="gallery-item">
+              <button class="image-button" type="button" data-full="images/action-03.jpg" aria-label="View hockey action photo" data-fr-aria-label="Voir la photo de hockey en action">
+                <img src="images/action-03.jpg" alt="Hockey players skating during a game" data-fr-alt="Joueurs de hockey patinant pendant un match" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="gallery-item">
+              <button class="image-button" type="button" data-full="images/action-04.jpg" aria-label="View hockey action photo" data-fr-aria-label="Voir la photo de hockey en action">
+                <img src="images/action-04.jpg" alt="Hockey player skating on the ice" data-fr-alt="Joueur de hockey patinant sur la glace" loading="lazy" decoding="async">
               </button>
             </div>
           </div>
         </section>
         <section class="gallery-group" data-category="team" aria-labelledby="gallery-team">
-          <h3 id="gallery-team" data-fr="Séances d’équipe">Team sessions</h3>
-          <div class="gallery-grid">
+          <div class="gallery-group-heading">
+            <h3 id="gallery-team" data-fr="Photos d’équipe">Team pictures</h3>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-previous" aria-controls="carousel-team" aria-label="Previous team photos" data-fr-aria-label="Photos d’équipe précédentes">←</button>
+              <button type="button" class="carousel-next" aria-controls="carousel-team" aria-label="Next team photos" data-fr-aria-label="Photos d’équipe suivantes">→</button>
+            </div>
+          </div>
+          <div class="carousel-track" id="carousel-team" tabindex="0" role="region" aria-label="Team photos" data-fr-aria-label="Photos d’équipe">
+            <div class="gallery-item">
+              <button class="image-button" type="button" data-full="images/team-session-03.jpg" aria-label="View hockey team portrait" data-fr-aria-label="Voir le portrait de l’équipe de hockey">
+                <img src="images/team-session-03.jpg" alt="Youth hockey team posing together on the ice" data-fr-alt="Équipe de jeunes joueuses de hockey posant ensemble sur la glace" loading="lazy" decoding="async">
+              </button>
+            </div>
             <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/team-session-01.jpg" aria-label="View hockey team session photo" data-fr-aria-label="Voir la photo de la séance d’équipe de hockey">
                 <img src="images/team-session-01.jpg" alt="Young hockey players posing together on the ice" data-fr-alt="Jeunes joueuses de hockey posant ensemble sur la glace" loading="lazy" decoding="async">
@@ -107,16 +125,27 @@
                 <img src="images/team-session-02.jpg" alt="Two young hockey players posing on the ice" data-fr-alt="Deux jeunes joueuses de hockey posant sur la glace" loading="lazy" decoding="async">
               </button>
             </div>
-            <div class="gallery-item gallery-item-wide">
-              <button class="image-button" type="button" data-full="images/team-session-03.jpg" aria-label="View hockey team portrait" data-fr-aria-label="Voir le portrait de l’équipe de hockey">
-                <img src="images/team-session-03.jpg" alt="Youth hockey team posing together on the ice" data-fr-alt="Équipe de jeunes joueuses de hockey posant ensemble sur la glace" loading="lazy" decoding="async">
+            <div class="gallery-item">
+              <button class="image-button" type="button" data-full="images/team-player-01.jpg" aria-label="View individual team photo" data-fr-aria-label="Voir la photo individuelle de l’équipe">
+                <img src="images/team-player-01.jpg" alt="Young hockey player posing on the ice" data-fr-alt="Jeune joueuse de hockey posant sur la glace" loading="lazy" decoding="async">
+              </button>
+            </div>
+            <div class="gallery-item">
+              <button class="image-button" type="button" data-full="images/team-player-02.jpg" aria-label="View individual team photo" data-fr-aria-label="Voir la photo individuelle de l’équipe">
+                <img src="images/team-player-02.jpg" alt="Young hockey player posing on the ice" data-fr-alt="Jeune joueuse de hockey posant sur la glace" loading="lazy" decoding="async">
               </button>
             </div>
           </div>
         </section>
         <section class="gallery-group" data-category="portraits" aria-labelledby="gallery-portraits">
-          <h3 id="gallery-portraits">Portraits</h3>
-          <div class="gallery-grid">
+          <div class="gallery-group-heading">
+            <h3 id="gallery-portraits" data-fr="Portraits et famille">Headshots &amp; family</h3>
+            <div class="carousel-controls" hidden>
+              <button type="button" class="carousel-previous" aria-controls="carousel-portraits" aria-label="Previous portrait photos" data-fr-aria-label="Portraits précédents">←</button>
+              <button type="button" class="carousel-next" aria-controls="carousel-portraits" aria-label="Next portrait photos" data-fr-aria-label="Portraits suivants">→</button>
+            </div>
+          </div>
+          <div class="carousel-track" id="carousel-portraits" tabindex="0" role="region" aria-label="Headshots and family photos" data-fr-aria-label="Portraits et photos de famille">
             <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/portrait-01.jpg" aria-label="View professional portrait" data-fr-aria-label="Voir le portrait professionnel">
                 <img src="images/portrait-01.jpg" alt="Professional headshot" data-fr-alt="Portrait professionnel" loading="lazy" decoding="async">
@@ -132,20 +161,17 @@
                 <img src="images/portrait-03.jpg" alt="Professional headshot" data-fr-alt="Portrait professionnel" loading="lazy" decoding="async">
               </button>
             </div>
-            <div class="gallery-item gallery-item-wide">
+            <div class="gallery-item">
               <button class="image-button" type="button" data-full="images/portrait-team.jpg" aria-label="View professional group portrait" data-fr-aria-label="Voir le portrait professionnel de groupe">
                 <img src="images/portrait-team.jpg" alt="Professional group portrait" data-fr-alt="Portrait professionnel de groupe" loading="lazy" decoding="async">
               </button>
             </div>
           </div>
+          <p class="gallery-note" data-fr="Photos de famille à venir.">Family photos coming soon.</p>
         </section>
-        <section class="gallery-group" data-category="family" aria-labelledby="gallery-family">
-          <h3 id="gallery-family" data-fr="Photos de famille">Family photography</h3>
-          <div class="gallery-grid">
-            <div class="gallery-item">
-              <div class="gallery-placeholder"><span data-fr="Photos à venir">Photos coming soon</span></div>
-            </div>
-          </div>
+        <section class="gallery-group" data-category="edits" aria-labelledby="gallery-edits">
+          <h3 id="gallery-edits">Photoshop</h3>
+          <div class="gallery-placeholder"><span data-fr="Photos à venir">Photos coming soon</span></div>
         </section>
       </div>
     </section>
