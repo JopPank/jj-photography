@@ -222,6 +222,7 @@ footer {
   grid-template-columns: 1fr 1fr 1fr; align-items: center; background: var(--paper);
 }
 footer p { text-align: center; color: #777; font-size: 12px; }
+footer p a { text-decoration: underline; text-underline-offset: 3px; }
 .socials { justify-self: end; display: flex; gap: 24px; font-size: 13px; font-weight: 600; }
 
 .lightbox { width: 90vw; max-width: 1200px; height: 90vh; padding: 0; border: 0; background: transparent; }
