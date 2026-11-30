@@ -141,7 +141,32 @@
         <h2 id="contact-title">Let's create<br>something <em>lasting.</em></h2>
         <a class="contact-instagram" href="https://www.instagram.com/jj_photography_ottawa/" target="_blank" rel="noreferrer">Follow Jo on Instagram ↗</a>
       </div>
-      <p class="contact-note">More ways to get in touch coming soon.</p>
+      <form class="contact-form" id="inquiry-form" aria-describedby="inquiry-note">
+        <p id="inquiry-note" class="form-note">Preview only — inquiries cannot be sent yet.</p>
+        <fieldset disabled>
+          <div class="field-row">
+            <label>Name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+          </div>
+          <label>Interested in
+            <select name="session_type">
+              <option value="">Select a session</option>
+              <option>Sports &amp; tournament coverage</option>
+              <option>Individual portrait</option>
+              <option>Team portrait</option>
+              <option>Custom edit</option>
+            </select>
+          </label>
+          <label>Tell me about your session
+            <textarea name="message" rows="3"></textarea>
+          </label>
+          <button class="button button-light" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+        </fieldset>
+      </form>
     </section>
   </main>
 
