@@ -24,23 +24,35 @@ function updateMenuLabel() {
     : (open ? "Close menu" : "Open menu"));
 }
 
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  const currentUrl = new URL(window.location.href);
+  if (language === "fr") currentUrl.searchParams.set("lang", "fr");
+  else currentUrl.searchParams.delete("lang");
+  window.history.replaceState(window.history.state, "", currentUrl);
+  translations.forEach(({ element, english, french }) => {
+    element.textContent = language === "fr" ? french : english;
+  });
+  translatedAttributes.forEach(({ element, attribute, english, french }) => {
+    element.setAttribute(attribute, language === "fr" ? french : english);
+  });
+  languageButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  });
+  document.querySelectorAll('a[href^="index.html"], a[href^="gallery.html"]').forEach((link) => {
+    const url = new URL(link.getAttribute("href"), window.location.href);
+    if (language === "fr") url.searchParams.set("lang", "fr");
+    else url.searchParams.delete("lang");
+    link.setAttribute("href", `${url.pathname.split("/").pop()}${url.search}${url.hash}`);
+  });
+  updateMenuLabel();
+}
+
 languageSwitch.hidden = false;
 languageButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const language = button.dataset.language;
-    document.documentElement.lang = language;
-    translations.forEach(({ element, english, french }) => {
-      element.textContent = language === "fr" ? french : english;
-    });
-    translatedAttributes.forEach(({ element, attribute, english, french }) => {
-      element.setAttribute(attribute, language === "fr" ? french : english);
-    });
-    languageButtons.forEach((item) => {
-      item.setAttribute("aria-pressed", String(item === button));
-    });
-    updateMenuLabel();
-  });
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
+setLanguage(new URLSearchParams(window.location.search).get("lang") === "fr" ? "fr" : "en");
 
 menuToggle.addEventListener("click", () => {
   const open = menuToggle.getAttribute("aria-expanded") === "true";
@@ -57,53 +69,19 @@ mainNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
-const categoryCards = document.querySelector(".category-cards");
-const categoryButtons = [...categoryCards.querySelectorAll(".category-card")];
-const gallery = document.querySelector(".gallery");
-const galleryGroups = document.querySelectorAll(".gallery-group");
-
-function showAlbum(button) {
-  const opening = button.getAttribute("aria-expanded") !== "true";
-  const albumId = button.getAttribute("aria-controls");
-  categoryButtons.forEach((item) => {
-    item.setAttribute("aria-expanded", String(opening && item === button));
-  });
-  galleryGroups.forEach((group) => {
-    group.hidden = !opening || group.id !== albumId;
-  });
-  gallery.hidden = !opening;
-  if (opening) document.getElementById(albumId).querySelector("h3").focus();
-}
-
-categoryButtons.forEach((button) => {
-  button.addEventListener("click", () => showAlbum(button));
-});
-galleryGroups.forEach((group) => {
-  const close = group.querySelector(".gallery-close");
-  close.addEventListener("click", () => {
-    const button = categoryButtons.find((item) => item.getAttribute("aria-controls") === group.id);
-    showAlbum(button);
-    button.focus();
-  });
-  close.hidden = false;
-  group.hidden = true;
-});
-gallery.hidden = true;
-categoryCards.hidden = false;
-
 const lightbox = document.querySelector("#lightbox");
-const lightboxImage = lightbox.querySelector("img");
-
-document.querySelectorAll(".image-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    lightboxImage.src = button.dataset.full;
-    lightboxImage.alt = button.querySelector("img").alt;
-    lightbox.showModal();
+if (lightbox) {
+  const lightboxImage = lightbox.querySelector("img");
+  document.querySelectorAll(".image-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      lightboxImage.src = button.dataset.full;
+      lightboxImage.alt = button.querySelector("img").alt;
+      lightbox.showModal();
+    });
   });
-});
-
-document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
-lightbox.addEventListener("click", (event) => {
-  if (event.target === lightbox) lightbox.close();
-});
+  document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+}
 
