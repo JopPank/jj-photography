@@ -90,3 +90,22 @@ lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 
+const inquiryForm = document.querySelector("#inquiry-form");
+inquiryForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(inquiryForm);
+  const french = document.documentElement.lang === "fr";
+  const session = inquiryForm.querySelector('[name="session_type"]');
+  const lines = [
+    `${french ? "Nom" : "Name"}: ${data.get("name")}`,
+    `${french ? "Courriel" : "Email"}: ${data.get("email")}`,
+    `${french ? "Type de séance" : "Session type"}: ${session.value ? session.selectedOptions[0].textContent : (french ? "Non précisé" : "Not specified")}`,
+    "",
+    `${french ? "Demande" : "Inquiry"}:`,
+    data.get("message"),
+  ];
+  const subject = french ? "Demande de séance photo" : "Photography session inquiry";
+  window.location.href = `mailto:jjphoto.ca@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+});
+inquiryForm.querySelector("fieldset").disabled = false;
+

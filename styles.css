@@ -195,8 +195,8 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   display: grid; grid-template-columns: 48% 52%; gap: 4%;
 }
 .contact-heading h2 em { color: white; }
-.contact-instagram {
-  display: inline-block; width: fit-content; margin-top: 30px;
+.contact-email, .contact-instagram {
+  display: block; width: fit-content; margin-top: 30px;
   border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 5px;
   font-size: 14px; font-weight: 600;
 }
