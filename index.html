@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201-6">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -71,7 +71,6 @@
           <a class="text-link" href="#contact"><span data-fr="Nous joindre">Inquire now</span> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <p class="experience"><strong>20+</strong><span data-fr="ans derrière l’objectif">years behind the lens</span></p>
     </section>
 
     <section class="highlights" aria-label="At a glance" data-fr-aria-label="En bref">
@@ -138,14 +137,60 @@
       <section id="how-it-works" aria-labelledby="how-it-works-title">
         <p class="kicker" data-fr="Le processus">The process</p>
         <h2 id="how-it-works-title" data-fr="Comment ça fonctionne.">How it works.</h2>
-        <p data-fr="Détails à venir.">Details coming soon.</p>
-      </section>
-      <section id="costs" aria-labelledby="costs-title">
-        <p class="kicker" data-fr="Tarification">Pricing</p>
-        <h2 id="costs-title" data-fr="Tarifs.">Pricing.</h2>
-        <p data-fr="Détails à venir.">Details coming soon.</p>
+        <ol class="process-steps">
+          <li>
+            <h3 data-fr="Communiquez avec Jo">Get in touch</h3>
+            <p data-fr="Dites à Jo quel type de photos vous recherchez et partagez quelques détails sur votre séance ou votre événement.">Tell Jo what kind of photos you’re looking for and share a few details about your session or event.</p>
+          </li>
+          <li>
+            <h3 data-fr="Planifiez votre séance">Plan your session</h3>
+            <p data-fr="Discutez de vos idées, des disponibilités, du lieu et des tarifs avec Jo.">Discuss your ideas, availability, location and pricing with Jo.</p>
+          </li>
+          <li>
+            <h3 data-fr="Profitez du moment">Enjoy the moment</h3>
+            <p data-fr="Jo capture les personnes, les personnalités et les moments qui comptent pour vous.">Jo captures the people, personality and moments that matter to you.</p>
+          </li>
+          <li>
+            <h3 data-fr="Recevez vos photos">Receive your photos</h3>
+            <p data-fr="Jo vous indiquera comment et quand vos photos finales vous seront remises.">Jo will let you know how and when your finished photos will be delivered.</p>
+          </li>
+        </ol>
       </section>
     </div>
+
+    <section class="pricing section" id="costs" aria-labelledby="costs-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker" data-fr="Tarification">Pricing</p>
+          <h2 id="costs-title" data-fr="Trouvons la séance qui vous ressemble.">Let's find the right fit.</h2>
+          <p class="pricing-lead" data-fr="Parlez à Jo de votre projet pour obtenir une soumission personnalisée.">Tell Jo about your plans for a personalized quote.</p>
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <p class="pricing-tag" data-fr="Portraits et famille">Portraits &amp; family</p>
+          <h3 data-fr="Séance individuelle ou en famille">Individual &amp; family session</h3>
+          <p class="pricing-description" data-fr="Des portraits naturels pour les personnes et les familles.">Relaxed portraits for individuals and families.</p>
+          <p class="pricing-quote" data-fr="Sur soumission">Custom quote</p>
+          <a class="button button-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdq2g5XEPSLozJ7vgeYAkxpeXDPU6ojRGaPMO9Q9YC984oCag/viewform" target="_blank" rel="noopener noreferrer" aria-label="Request a portrait session quote (opens in a new tab)" data-fr-aria-label="Demander une soumission pour des portraits (ouvre un nouvel onglet)" data-fr="Demander une soumission">Request a quote</a>
+        </article>
+        <article class="pricing-card">
+          <p class="pricing-tag" data-fr="Équipes et associations">Teams &amp; associations</p>
+          <h3 data-fr="Photos d’équipe et portraits">Team photos &amp; portraits</h3>
+          <p class="pricing-description" data-fr="Des portraits individuels et d’équipe pour les athlètes et les équipes.">Individual and team portraits for athletes and teams.</p>
+          <p class="pricing-quote" data-fr="Sur soumission">Custom quote</p>
+          <a class="button button-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdq2g5XEPSLozJ7vgeYAkxpeXDPU6ojRGaPMO9Q9YC984oCag/viewform" target="_blank" rel="noopener noreferrer" aria-label="Request a team photography quote (opens in a new tab)" data-fr-aria-label="Demander une soumission pour des photos d’équipe (ouvre un nouvel onglet)" data-fr="Demander une soumission">Request a quote</a>
+        </article>
+        <article class="pricing-card">
+          <p class="pricing-tag" data-fr="Sport en action">Sports action</p>
+          <h3 data-fr="Couverture de matchs et de tournois">Game &amp; tournament coverage</h3>
+          <p class="pricing-description" data-fr="Des photos de sport qui captent l’énergie des matchs et des tournois.">Sports photography capturing the energy of games and tournaments.</p>
+          <p class="pricing-quote" data-fr="Sur soumission">Custom quote</p>
+          <a class="button button-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSdq2g5XEPSLozJ7vgeYAkxpeXDPU6ojRGaPMO9Q9YC984oCag/viewform" target="_blank" rel="noopener noreferrer" aria-label="Request a sports photography quote (opens in a new tab)" data-fr-aria-label="Demander une soumission pour des photos de sport (ouvre un nouvel onglet)" data-fr="Demander une soumission">Request a quote</a>
+        </article>
+      </div>
+      <p class="pricing-note" data-fr="Pour des retouches Photoshop personnalisées ou d’autres besoins en photographie, communiquez avec Jo pour une soumission.">For custom Photoshop work or other photography needs, get in touch for a quote.</p>
+    </section>
 
     <section class="about section" id="about" aria-labelledby="about-title">
       <div class="about-image">
