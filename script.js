@@ -1,5 +1,3 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const mainNav = document.querySelector(".main-nav");
 const languageSwitch = document.querySelector(".language-switch");
 const languageButtons = document.querySelectorAll("[data-language]");
 const translations = [...document.querySelectorAll("[data-fr]")].map((element) => ({
@@ -15,14 +13,6 @@ const translatedAttributes = ["aria-label", "alt", "content", "title"].flatMap((
     french: element.getAttribute(`data-fr-${attribute}`),
   }))
 );
-
-function updateMenuLabel() {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  const french = document.documentElement.lang === "fr";
-  menuToggle.setAttribute("aria-label", french
-    ? (open ? "Fermer le menu" : "Ouvrir le menu")
-    : (open ? "Close menu" : "Open menu"));
-}
 
 function setLanguage(language) {
   document.documentElement.lang = language;
@@ -45,7 +35,6 @@ function setLanguage(language) {
     else url.searchParams.delete("lang");
     link.setAttribute("href", `${url.pathname.split("/").pop()}${url.search}${url.hash}`);
   });
-  updateMenuLabel();
 }
 
 languageSwitch.hidden = false;
@@ -53,21 +42,6 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 setLanguage(new URLSearchParams(window.location.search).get("lang") === "fr" ? "fr" : "en");
-
-menuToggle.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
-  mainNav.classList.toggle("open", !open);
-  updateMenuLabel();
-});
-
-mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    menuToggle.setAttribute("aria-expanded", "false");
-    mainNav.classList.remove("open");
-    updateMenuLabel();
-  });
-});
 
 const lightbox = document.querySelector("#lightbox");
 if (lightbox) {
