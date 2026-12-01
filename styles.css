@@ -194,7 +194,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .testimonials > p { margin: 0; color: #635f58; }
 
 .contact {
-  background: var(--red); color: white;
+  background: #86534c; color: white;
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 4%;
 }
 .contact-heading h2 em { color: white; }
