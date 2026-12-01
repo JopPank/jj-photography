@@ -15,15 +15,8 @@ body {
   font-family: "DM Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-body::before, body::after {
-  content: ""; position: fixed; z-index: 0; top: 0; bottom: 0; width: clamp(180px, 18vw, 350px);
-  background: url("images/abstract-backdrop.svg") center top / 100% auto no-repeat;
-  pointer-events: none;
-}
-body::before { left: 0; }
-body::after { right: 0; transform: scaleX(-1); }
 body > header, body > main, body > footer {
-  width: min(1280px, calc(100% - 12vw));
+  width: min(1280px, calc(100% - clamp(40px, 8vw, 160px)));
   margin-inline: auto;
   position: relative;
 }
@@ -192,7 +185,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   display: grid; grid-template-columns: 42% 58%;
   gap: 4%;
 }
-.services.section { padding-block: clamp(36px, 4vw, 60px); }
+.services.section { padding-block: clamp(48px, 5vw, 72px); }
 .service-list { border-top: 1px solid rgba(255,255,255,.22); }
 .service-list article {
   display: grid; grid-template-columns: 45px 1fr 1.15fr;
@@ -218,7 +211,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .about-copy > p:not(.kicker) { max-width: 560px; line-height: 1.75; margin: 0 0 14px; color: #55534d; }
 .signature { font-family: Georgia, serif; font-style: italic; font-size: 29px; margin-top: 22px; transform: rotate(-4deg); }
 
-.testimonials.section { padding-block: clamp(36px, 4vw, 60px); }
+.testimonials.section { padding-block: clamp(48px, 5vw, 72px); }
 .testimonials .section-heading { margin-bottom: 24px; }
 .testimonials > p { margin: 0; color: #635f58; }
 
@@ -256,10 +249,6 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   background: white; color: var(--ink); font-size: 28px; cursor: pointer;
 }
 
-@media (max-width: 1200px) {
-  body > header, body > main, body > footer { width: 100%; }
-}
-
 @media (max-width: 1080px) {
   .site-header { display: flex; flex-direction: column; gap: 16px; padding: 16px 5% 20px; }
   .site-header .brand-logo { width: 140px; }
@@ -278,6 +267,7 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 @media (max-width: 640px) {
+  body > header, body > main, body > footer { width: 100%; }
   .hero {
     min-height: 0;
     grid-template-columns: 1fr; grid-template-rows: clamp(240px, 32vh, 300px) auto;
