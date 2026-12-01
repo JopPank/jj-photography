@@ -136,6 +136,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   color: var(--ink); text-align: left; cursor: pointer;
 }
 .category-card img, .category-card-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.category-card img { height: auto; }
 .category-card[href*="#album-portraits"] img { object-position: center top; }
 .category-card-placeholder { display: grid; place-items: center; background: #e4e1d7; color: #777; font-size: 40px; font-weight: 800; }
 .category-card-copy { display: grid; gap: 6px; padding: 16px; }
