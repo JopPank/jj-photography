@@ -137,7 +137,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .section-heading h2, .services-heading h2, .about-copy h2, .contact-heading h2 {
   margin: 0; font-size: clamp(44px, 5.2vw, 76px); line-height: .98; letter-spacing: -4px;
 }
-.category-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.category-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
 .category-card {
   display: block; min-width: 0; padding: 0; border: 1px solid var(--line); background: transparent;
   color: var(--ink); text-align: left; cursor: pointer;
@@ -145,8 +145,6 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 }
 .category-card img, .category-card-placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .category-card img { height: auto; }
-.category-card[href*="#album-sports"] img { object-position: 58% center; }
-.category-card[href*="#album-portraits"] img { object-position: center top; }
 .category-card-placeholder { display: grid; place-items: center; background: #e4e1d7; color: #777; font-size: 40px; font-weight: 800; }
 .category-card-copy { display: grid; gap: 6px; padding: 16px; }
 .category-card-copy strong { font-size: 16px; }
@@ -165,7 +163,6 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   padding: 0; border: 0; overflow: hidden; background: #ddd; cursor: zoom-in;
 }
 .image-button img { height: 100%; object-fit: cover; }
-#album-team .image-button img, #album-portraits .image-button img { object-position: center 20%; }
 .gallery-placeholder {
   height: 180px; background: #e4e1d7; display: grid; place-items: center;
   color: #635f58; font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
