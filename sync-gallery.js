@@ -1,8 +1,11 @@
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
+const { execFileSync } = require("node:child_process");
 const sharp = require("sharp");
 
-const DRIVE_SOURCE = "G:/My Drive/JJ Photography/Website Photos";
+const DRIVE_SOURCE =
+  "G:/My Drive/Personal & Projects/Website Stuff/JJ Photography/JJ Photography/Website Photos";
 const SITE_DEST = path.join(__dirname, "assets", "gallery");
 
 const CATEGORIES = {
@@ -14,6 +17,21 @@ const CATEGORIES = {
 };
 
 const VALID_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
+
+function collectImageFiles(directory) {
+  const imageFiles = [];
+
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      imageFiles.push(...collectImageFiles(entryPath));
+    } else if (VALID_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+      imageFiles.push(entryPath);
+    }
+  }
+
+  return imageFiles;
+}
 
 async function syncGallery() {
   fs.mkdirSync(SITE_DEST, { recursive: true });
@@ -29,14 +47,11 @@ async function syncGallery() {
     }
 
     fs.mkdirSync(outputDir, { recursive: true });
-    const driveFiles = fs.readdirSync(sourceDir).filter((file) =>
-      VALID_EXTENSIONS.has(path.extname(file).toLowerCase())
-    );
+    const driveFiles = fs.readdirSync(sourceDir);
     const expectedOutputs = new Set();
 
-    for (const file of driveFiles) {
-      const sourcePath = path.join(sourceDir, file);
-      const outputName = `${path.parse(file).name}.jpg`;
+    async function processPhoto(sourcePath, sourceMtime) {
+      const outputName = `${path.parse(sourcePath).name}.jpg`;
       const outputPath = path.join(outputDir, outputName);
 
       if (expectedOutputs.has(outputName)) {
@@ -46,7 +61,7 @@ async function syncGallery() {
 
       const needsBuild =
         !fs.existsSync(outputPath) ||
-        fs.statSync(sourcePath).mtimeMs > fs.statSync(outputPath).mtimeMs;
+        sourceMtime > fs.statSync(outputPath).mtimeMs;
 
       if (needsBuild) {
         await sharp(sourcePath)
@@ -60,8 +75,27 @@ async function syncGallery() {
       manifest.push({
         category,
         src: `assets/gallery/${category}/${outputName}`,
-        alt: path.parse(file).name.replace(/[-_]+/g, " "),
+        alt: path.parse(sourcePath).name.replace(/[-_]+/g, " "),
       });
+    }
+
+    for (const file of driveFiles) {
+      const sourcePath = path.join(sourceDir, file);
+      const extension = path.extname(file).toLowerCase();
+
+      if (VALID_EXTENSIONS.has(extension)) {
+        await processPhoto(sourcePath, fs.statSync(sourcePath).mtimeMs);
+      } else if (extension === ".zip") {
+        const extractionDir = fs.mkdtempSync(path.join(os.tmpdir(), "jj-gallery-"));
+        try {
+          execFileSync("tar", ["-xf", sourcePath, "-C", extractionDir]);
+          for (const imagePath of collectImageFiles(extractionDir)) {
+            await processPhoto(imagePath, fs.statSync(sourcePath).mtimeMs);
+          }
+        } finally {
+          fs.rmSync(extractionDir, { recursive: true, force: true });
+        }
+      }
     }
 
     for (const existing of fs.readdirSync(outputDir)) {
