@@ -1,5 +1,4 @@
 const portfolioAlbums = [
-  { id: "album-the-creative", category: "creative", title: "The Creative" },
   { id: "album-in-focus", category: "in-focus", title: "In Focus" },
   { id: "album-the-art-of-sport", category: "art-of-sport", title: "The Art of Sport" },
   { id: "album-the-athlete", category: "athlete", title: "The Athlete" },
@@ -204,7 +203,7 @@ if (lightbox && portfolioGallery) {
 }
 
 async function loadPortfolio() {
-  const response = await fetch("assets/gallery/manifest.json");
+  const response = await fetch("assets/gallery/manifest.json?v=20261219-1");
   if (!response.ok) {
     throw new Error(`Could not load gallery manifest (${response.status}).`);
   }

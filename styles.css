@@ -137,7 +137,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .section-heading h2, .services-heading h2, .about-copy h2, .contact-heading h2 {
   margin: 0; font-size: clamp(44px, 5.2vw, 76px); line-height: .98; letter-spacing: -4px;
 }
-.category-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.category-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .category-card {
   display: block; min-width: 0; padding: 0; border: 1px solid var(--line); background: transparent;
   color: var(--ink); text-align: left; cursor: pointer;

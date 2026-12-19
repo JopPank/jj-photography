@@ -9,7 +9,6 @@ const DRIVE_SOURCE =
 const SITE_DEST = path.join(__dirname, "assets", "gallery");
 
 const CATEGORIES = {
-  "The Creative": "creative",
   "In Focus": "in-focus",
   "The Art of Sport": "art-of-sport",
   "The Athlete": "athlete",
