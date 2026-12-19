@@ -251,7 +251,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .section.client-gallery-banner { padding: 1.75rem 2rem; }
 .client-gallery-text { max-width: 600px; }
 .client-gallery-text .kicker { margin-bottom: 16px; }
-.client-gallery-text h3 { margin: 0.25rem 0 0.4rem; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
+.client-gallery-text h2 { margin: 0.25rem 0 0.4rem; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
 .client-gallery-text > p:last-child { margin: 0; color: var(--ink); line-height: 1.55; opacity: 0.8; }
 .button-outline {
   border: 1px solid var(--ink); border-radius: 999px; padding: 0.45rem 0.95rem;
