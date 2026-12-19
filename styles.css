@@ -222,7 +222,6 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .pricing-features { width: 100%; margin: 22px 0 28px; padding: 0; list-style: none; color: #55534d; line-height: 1.55; }
 .pricing-features li { border-top: 1px solid var(--line); padding: 12px 0; }
 .pricing-footer { width: 100%; margin-top: auto; padding-top: 8px; }
-.pricing-price { margin: 0 0 18px; font-weight: 700; }
 .pricing-footer .button { width: 100%; max-width: 100%; text-align: center; }
 .pricing-note { margin: 32px 0 0; color: #635f58; line-height: 1.6; }
 
