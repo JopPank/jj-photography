@@ -5,6 +5,39 @@ const portfolioAlbums = [
   { id: "album-unscripted", category: "unscripted", title: "Unscripted" },
 ];
 
+const clientGalleryUrl = "";
+
+function enableClientGalleries(url) {
+  if (!url) return;
+
+  let destination;
+  try {
+    destination = new URL(url);
+  } catch (error) {
+    console.error("Invalid client gallery URL.", error);
+    return;
+  }
+  if (destination.protocol !== "https:") {
+    console.error("Client gallery URL must use HTTPS.");
+    return;
+  }
+
+  document.querySelectorAll("[data-client-gallery-link]").forEach((placeholder) => {
+    const link = document.createElement("a");
+    link.className = placeholder.className;
+    link.href = destination.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = placeholder.textContent;
+    link.dataset.fr = placeholder.dataset.fr;
+    link.setAttribute("aria-label", "Client galleries (opens in a new tab)");
+    link.dataset.frAriaLabel = "Galeries clients (ouvre un nouvel onglet)";
+    placeholder.replaceWith(link);
+  });
+}
+
+enableClientGalleries(clientGalleryUrl);
+
 const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
 

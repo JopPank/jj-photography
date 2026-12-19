@@ -52,6 +52,7 @@ button, input, select, textarea { font: inherit; }
   color: #777; font-size: 0.88rem; font-weight: 600; text-decoration: none;
   cursor: default;
 }
+.nav-client-link[href] { color: var(--ink); cursor: pointer; }
 .header-actions { grid-column: 3; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 10px; }
 .header-socials { display: flex; align-items: center; gap: 6px; }
 .header-socials .social-icon { width: 30px; height: 30px; }
@@ -257,6 +258,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
   background: transparent; color: var(--ink); cursor: default; font-size: 0.88rem; white-space: nowrap;
 }
 .button-outline:hover { transform: none; }
+.button-outline[href] { cursor: pointer; }
 
 .printing-lead { margin: 24px 0 0; max-width: 860px; color: #635f58; line-height: 1.6; }
 .print-labs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
