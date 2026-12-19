@@ -58,7 +58,6 @@ button, input, select, textarea { font: inherit; }
 .header-socials { display: flex; align-items: center; gap: 6px; }
 .header-socials .social-icon { width: 30px; height: 30px; }
 .header-socials .social-icon svg { width: 15px; height: 15px; }
-.social-unavailable { opacity: .55; }
 .language-switch { display: flex; gap: 3px; }
 .language-switch[hidden] { display: none; }
 .language-switch button {
