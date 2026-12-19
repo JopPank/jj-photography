@@ -5,7 +5,7 @@ const portfolioAlbums = [
   { id: "album-unscripted", category: "unscripted", title: "Unscripted" },
 ];
 
-const clientGalleryUrl = "";
+const clientGalleryUrl = "https://jjphotography5597.pixieset.com/";
 
 function enableClientGalleries(url) {
   if (!url) return;
