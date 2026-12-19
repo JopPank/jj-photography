@@ -22,7 +22,7 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" as="style">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="styles.css?v=20261219-5">
+  <link rel="stylesheet" href="styles.css?v=20261219-6">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -338,7 +338,47 @@
       </div>
       <div class="contact-action">
         <p data-fr="Parlez à Jo de votre séance photo. Cette demande ne sera confirmée qu’après sa réponse.">Tell Jo about your photography session. This request is not confirmed until Jo replies.</p>
-        <a class="button button-light" href="mailto:info@jjphoto.ca?subject=Session%20inquiry%20%2F%20Demande%20de%20s%C3%A9ance&amp;body=Name%20%2F%20Nom%3A%20%0D%0AEmail%20%2F%20Courriel%3A%20%0D%0ASession%20type%20%2F%20Type%20de%20s%C3%A9ance%3A%20%0D%0APreferred%20date%20%2F%20Date%20souhait%C3%A9e%3A%20%0D%0ALocation%20or%20arena%20%2F%20Lieu%20ou%20ar%C3%A9na%3A%20%0D%0ASession%20details%20%2F%20D%C3%A9tails%20de%20la%20s%C3%A9ance%3A%20"><span data-fr="Contacter Jo">Contact Jo</span> <span aria-hidden="true">↗</span></a>
+        <form id="inquiry-form" action="https://api.web3forms.com/submit" method="POST" class="inquiry-form">
+          <input type="hidden" name="access_key" value="16e6965a-3229-4414-b6f2-5beba3757fa0">
+          <input type="hidden" name="subject" value="New Inquiry — JJ Photography (jjphoto.ca)">
+          <input type="hidden" name="from_name" value="jjphoto.ca Website">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <p class="form-required" data-fr="* Champ obligatoire">* Required field</p>
+          <div class="form-row">
+            <label for="name" data-fr="Nom *">Name *</label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" data-fr-placeholder="Votre nom">
+          </div>
+          <div class="form-row">
+            <label for="email" data-fr="Courriel *">Email *</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="form-row">
+            <label for="session-type" data-fr="Type de séance *">Session type *</label>
+            <select id="session-type" name="session_type" required>
+              <option value="" disabled selected data-fr="Choisir une option...">Choose an option...</option>
+              <option value="Team Session" data-fr="Séance d'équipe">Team Session</option>
+              <option value="Game / Tournament Coverage" data-fr="Couverture de match / tournoi">Game / Tournament Coverage</option>
+              <option value="Individual / Family Portrait" data-fr="Portrait individuel / familial">Individual / Family Portrait</option>
+              <option value="Other" data-fr="Autre">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="date-location" data-fr="Date souhaitée et lieu (facultatif)">Preferred date &amp; location (optional)</label>
+            <input type="text" id="date-location" name="date_location" placeholder="e.g., Jan 15 — Bell Sensplex" data-fr-placeholder="ex. 15 janv. — Bell Sensplex">
+          </div>
+          <div class="form-row">
+            <label for="message" data-fr="Détails de votre séance *">Tell Jo about your session *</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Team name, age group, number of players, or any questions..." data-fr-placeholder="Nom de l'équipe, catégorie, nombre de joueurs ou vos questions..."></textarea>
+          </div>
+          <div class="form-row form-checkbox">
+            <label>
+              <input type="checkbox" name="social_permission" value="Yes">
+              <span data-fr="J'autorise JJ Photography à partager certaines photos sur jjphoto.ca et les réseaux sociaux.">May JJ Photography share select images on jjphoto.ca and social media?</span>
+            </label>
+          </div>
+          <button type="submit" class="button button-light" data-fr="Envoyer la demande">Send inquiry</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
@@ -365,6 +405,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261219-3"></script>
+  <script src="script.js?v=20261219-4"></script>
 </body>
 </html>

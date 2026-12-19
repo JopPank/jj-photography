@@ -170,6 +170,14 @@ function renderPortfolio(photos) {
 
 const languageSwitch = document.querySelector(".language-switch");
 const languageButtons = document.querySelectorAll("[data-language]");
+const inquiryForm = document.querySelector("#inquiry-form");
+const formStatus = document.querySelector("#form-status");
+let inquiryStatus = null;
+
+function showInquiryStatus(english, french) {
+  inquiryStatus = { en: english, fr: french };
+  formStatus.textContent = inquiryStatus[document.documentElement.lang === "fr" ? "fr" : "en"];
+}
 
 function setLanguage(language) {
   document.documentElement.lang = language;
@@ -183,7 +191,7 @@ function setLanguage(language) {
     element.textContent =
       language === "fr" ? element.dataset.fr : originalText.get(element);
   });
-  ["aria-label", "alt", "content", "title"].forEach((attribute) => {
+  ["aria-label", "alt", "content", "title", "placeholder"].forEach((attribute) => {
     document.querySelectorAll(`[data-fr-${attribute}]`).forEach((element) => {
       let values = originalAttributes.get(element);
       if (!values) {
@@ -203,6 +211,7 @@ function setLanguage(language) {
   languageButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
   });
+  if (inquiryStatus && formStatus) formStatus.textContent = inquiryStatus[language];
   document.querySelectorAll('a[href^="index.html"], a[href^="gallery.html"]').forEach((link) => {
     const url = new URL(link.getAttribute("href"), window.location.href);
     if (language === "fr") url.searchParams.set("lang", "fr");
@@ -216,6 +225,47 @@ languageButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
 setLanguage(new URLSearchParams(window.location.search).get("lang") === "fr" ? "fr" : "en");
+
+if (inquiryForm && formStatus) {
+  inquiryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const submitButton = inquiryForm.querySelector('button[type="submit"]');
+    if (submitButton.disabled) return;
+
+    showInquiryStatus("Sending...", "Envoi en cours...");
+    submitButton.disabled = true;
+
+    try {
+      const formData = new FormData(inquiryForm);
+      formData.set("social_permission", inquiryForm.elements.social_permission.checked ? "Yes" : "No");
+      const response = await fetch(inquiryForm.action, { method: "POST", body: formData });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        console.error("Web3Forms rejected the inquiry.", response.status);
+        showInquiryStatus(
+          "Something went wrong. Please try again or email info@jjphoto.ca directly.",
+          "Une erreur s'est produite. Veuillez réessayer ou écrire directement à info@jjphoto.ca."
+        );
+        return;
+      }
+
+      inquiryForm.reset();
+      showInquiryStatus(
+        "Thanks! Your inquiry has been sent to Jo.",
+        "Merci! Votre demande a bien été envoyée à Jo."
+      );
+    } catch (error) {
+      console.error("Could not submit the inquiry.", error);
+      showInquiryStatus(
+        "Could not send your inquiry. Please try again or email info@jjphoto.ca directly.",
+        "Impossible d'envoyer votre demande. Veuillez réessayer ou écrire directement à info@jjphoto.ca."
+      );
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
 
 const portfolioGallery = document.querySelector("[data-portfolio-gallery]");
 const lightbox = document.querySelector("#lightbox");
