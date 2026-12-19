@@ -47,12 +47,13 @@ button, input, select, textarea { font: inherit; }
 .nav-group { display: flex; align-items: center; gap: clamp(10px, 1vw, 18px); white-space: nowrap; }
 .nav-group { justify-content: flex-end; }
 .nav-client-link {
-  display: inline-flex; align-items: center; padding: 0.45rem 0.95rem;
-  border: 1px solid currentColor; border-radius: 0;
+  display: inline-flex; align-items: center; padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor; border-radius: 999px;
   color: #777; font-size: 0.88rem; font-weight: 600; text-decoration: none;
-  cursor: default;
+  cursor: default; transition: background-color .2s ease, color .2s ease;
 }
 .nav-client-link[href] { color: var(--ink); cursor: pointer; }
+.nav-client-link[href]:hover { background-color: var(--ink); color: var(--white); }
 .header-actions { grid-column: 3; grid-row: 1; justify-self: start; display: flex; align-items: center; gap: 10px; }
 .header-socials { display: flex; align-items: center; gap: 6px; }
 .header-socials .social-icon { width: 30px; height: 30px; }
@@ -71,6 +72,7 @@ button, input, select, textarea { font: inherit; }
   background: var(--ink); transition: right .25s;
 }
 .main-nav a:hover::after { right: 0; }
+.main-nav a.nav-client-link::after { content: none; }
 .nav-cta {
   border: 1px solid var(--ink); border-radius: 2px; padding: 11px 15px;
   font-size: 13px; font-weight: 600; white-space: nowrap;
@@ -245,14 +247,14 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 
 .client-gallery-banner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1.5rem; margin-top: 2.5rem;
-  background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 6px;
+  gap: 2rem; margin-top: 2.5rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
 }
-.section.client-gallery-banner { padding: 1.75rem 2rem; }
-.client-gallery-text { max-width: 600px; }
+.section.client-gallery-banner { padding: 2.25rem; }
+.client-gallery-text { max-width: 56ch; }
 .client-gallery-text .kicker { margin-bottom: 16px; }
 .client-gallery-text h2 { margin: 0.25rem 0 0.4rem; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; }
-.client-gallery-text > p:last-child { margin: 0; color: var(--ink); line-height: 1.55; opacity: 0.8; }
+.client-gallery-text > p:last-child { margin: 0.5rem 0 0; color: #635f58; line-height: 1.55; }
 .button-outline {
   border: 1px solid var(--ink); border-radius: 999px; padding: 0.45rem 0.95rem;
   background: transparent; color: var(--ink); cursor: default; font-size: 0.88rem; white-space: nowrap;
