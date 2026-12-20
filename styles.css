@@ -253,7 +253,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 
 .testimonials.section { padding-block: clamp(48px, 5vw, 72px); }
 .testimonials .section-heading { margin-bottom: 24px; }
-.testimonial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.testimonial-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .testimonial-card {
   display: flex; flex-direction: column; margin: 0;
   padding: clamp(24px, 3vw, 36px); border: 1px solid var(--border); background: var(--surface);
@@ -372,6 +372,7 @@ footer p a { text-decoration: underline; text-underline-offset: 3px; }
   .services { grid-template-columns: 38% 62%; }
   .service-list article { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
