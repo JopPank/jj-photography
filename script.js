@@ -174,8 +174,9 @@ const inquiryForm = document.querySelector("#inquiry-form");
 const formStatus = document.querySelector("#form-status");
 let inquiryStatus = null;
 
-function showInquiryStatus(english, french) {
+function showInquiryStatus(english, french, state) {
   inquiryStatus = { en: english, fr: french };
+  formStatus.dataset.state = state;
   formStatus.textContent = inquiryStatus[document.documentElement.lang === "fr" ? "fr" : "en"];
 }
 
@@ -232,7 +233,7 @@ if (inquiryForm && formStatus) {
     const submitButton = inquiryForm.querySelector('button[type="submit"]');
     if (submitButton.disabled) return;
 
-    showInquiryStatus("Sending...", "Envoi en cours...");
+    showInquiryStatus("Sending...", "Envoi en cours...", "sending");
     submitButton.disabled = true;
 
     try {
@@ -245,21 +246,25 @@ if (inquiryForm && formStatus) {
         console.error("Web3Forms rejected the inquiry.", response.status);
         showInquiryStatus(
           "Something went wrong. Please try again or email info@jjphoto.ca directly.",
-          "Une erreur s'est produite. Veuillez réessayer ou écrire directement à info@jjphoto.ca."
+          "Une erreur s'est produite. Veuillez réessayer ou écrire directement à info@jjphoto.ca.",
+          "error"
         );
         return;
       }
 
       inquiryForm.reset();
       showInquiryStatus(
-        "Thanks! Your inquiry has been sent to Jo.",
-        "Merci! Votre demande a bien été envoyée à Jo."
+        "Inquiry sent! Jo will be in touch to discuss your session.",
+        "Demande envoyée! Jo communiquera avec vous pour discuter de votre séance.",
+        "success"
       );
+      formStatus.focus();
     } catch (error) {
       console.error("Could not submit the inquiry.", error);
       showInquiryStatus(
         "Could not send your inquiry. Please try again or email info@jjphoto.ca directly.",
-        "Impossible d'envoyer votre demande. Veuillez réessayer ou écrire directement à info@jjphoto.ca."
+        "Impossible d'envoyer votre demande. Veuillez réessayer ou écrire directement à info@jjphoto.ca.",
+        "error"
       );
     } finally {
       submitButton.disabled = false;

@@ -309,6 +309,22 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .inquiry-form .button:disabled { cursor: wait; opacity: 0.7; transform: none; }
 .inquiry-form .form-status { margin: 0; line-height: 1.5; }
 .inquiry-form .form-status:empty { display: none; }
+.inquiry-form .form-status[data-state="success"],
+.inquiry-form .form-status[data-state="error"] {
+  padding: 1rem 1.2rem; border: 1px solid; border-radius: 4px;
+  font-weight: 600;
+}
+.inquiry-form .form-status[data-state="success"] {
+  display: flex; align-items: center; gap: 0.75rem;
+  border-color: var(--accent); background: #30291f; color: var(--text);
+}
+.inquiry-form .form-status[data-state="success"]::before {
+  content: "\2713"; flex-shrink: 0; display: grid; place-items: center;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-text); font-weight: 700;
+}
+.inquiry-form .form-status[data-state="error"] { border-color: #ef9090; background: #382323; color: #ffe4e4; }
+.inquiry-form .form-status:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 footer {
   min-height: 150px; padding: 38px 4.5%; display: grid;
