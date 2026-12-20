@@ -249,7 +249,7 @@ h1 em, h2 em { color: var(--red); font-family: Georgia, serif; font-weight: 400;
 .about-avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
 .about-copy h2 { margin-bottom: 32px; }
 .about-copy > p:not(.kicker) { max-width: 560px; line-height: 1.75; margin: 0 0 14px; color: #c1c1c1; }
-.signature { font-family: Georgia, serif; font-style: italic; font-size: 29px; margin-top: 22px; transform: rotate(-4deg); }
+.signature { font-family: Georgia, serif; font-style: italic; font-size: 27px; margin-top: 22px; transform: rotate(-4deg); }
 
 .testimonials.section { padding-block: clamp(48px, 5vw, 72px); }
 .testimonials .section-heading { margin-bottom: 24px; }
