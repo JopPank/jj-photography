@@ -48,7 +48,7 @@ button, input, select, textarea { font: inherit; }
   z-index: 20;
 }
 .brand { display: inline-flex; align-items: center; width: fit-content; }
-.brand-logo { width: 118px; height: auto; filter: brightness(0) invert(1); }
+.brand-logo { width: 118px; height: auto; }
 .site-header > .brand { grid-column: 2; grid-row: 1; position: relative; z-index: 1; }
 .site-header .brand-logo { width: 165px; }
 .footer-brand .brand-logo { width: 150px; }
