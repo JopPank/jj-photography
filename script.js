@@ -213,11 +213,13 @@ function setLanguage(language) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
   });
   if (inquiryStatus && formStatus) formStatus.textContent = inquiryStatus[language];
-  document.querySelectorAll('a[href^="index.html"], a[href^="gallery.html"]').forEach((link) => {
-    const url = new URL(link.getAttribute("href"), window.location.href);
+  document.querySelectorAll('a[href="/"], a[href^="/?"], a[href^="/#"], a[href^="gallery.html"]').forEach((link) => {
+    const href = link.getAttribute("href");
+    const url = new URL(href, window.location.href);
     if (language === "fr") url.searchParams.set("lang", "fr");
     else url.searchParams.delete("lang");
-    link.setAttribute("href", `${url.pathname.split("/").pop()}${url.search}${url.hash}`);
+    const path = href.startsWith("/") ? url.pathname : url.pathname.split("/").pop();
+    link.setAttribute("href", `${path}${url.search}${url.hash}`);
   });
 }
 
